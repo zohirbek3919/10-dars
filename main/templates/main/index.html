@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'base.html'%}
 
 {% block content %}
 <div class="row row-cols-1 row-cols-md-3 g-4">
@@ -7,17 +7,17 @@
       <div class="card h-100">
 
           {% if new.image %}
-          <img src="{{ new.image.url }}" 
-               class="card-img-top" 
-               style="height: 220px; object-fit: cover;">
+          <img src="{{ new.image.url }}" class="card-img-top" style="height: 220px; object-fit: cover;">
           {% else %}
-          <img src="https://www.shutterstock.com/image-vector/image-not-found-failure-network-260nw-2330163829.jpg" 
-               class="card-img-top"
-               style="height: 220px; object-fit: cover;">
+          <img src="https://www.shutterstock.com/image-vector/image-not-found-failure-network-260nw-2330163829.jpg" class="card-img-top" style="height: 220px; object-fit: cover;">
           {% endif %}
 
           <div class="card-body">
-              <h5 class="card-title">{{ new.type }}</h5>
+              <h5 class="card-title">
+                  <a href="{% url 'detail' new.id %}">
+                      {{ new.type }}
+                  </a>
+              </h5>
               <p class="card-text">{{ new.text|truncatewords:10 }}</p>
           </div>
 

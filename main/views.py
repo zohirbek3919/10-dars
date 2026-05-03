@@ -38,15 +38,45 @@ def new_by_categories(request, category_id):
 
 
 def add_new(request: HttpRequest):
-    if request.method == 'POST':
-        form = NewForm(data=request.POST, files=request.FILES)
-        if form.is_valid():
-            new = form.save()
-            return redirect('detail', new_id=new.pk)
-    else:
+    if request.user.is_authenticated:
+        if request.method == 'POST':
+            form = NewForm(data=request.POST, files=request.FILES)
+            if form.is_valid():
+                new = form.save()
+                return redirect('detail', new_id=new.pk)
         form = NewForm()
 
+        context = {
+            'form': form,
+        }
+        return render(request, 'main/add_new.html', context)
+    else:
+        return redirect('home')
+
+def update_new(request, new_id):
+    new = New.objects.get(pk=new_id)
+
+    if  request.method == 'POST':
+        form = NewForm(data=request.POST, files=request.FILES,instance=new)
+        if form.is_valid:
+            form.save()
+            return redirect('detail', new_id=new.id)
+
+
+    form = NewForm(instance=new)
     context = {
         'form': form,
     }
     return render(request, 'main/add_new.html', context)
+
+
+def delete_new(request, new_id:int):
+    new = New.objects.get(id=new_id)
+    if request.method == 'POST':
+        new.delete()
+        return redirect('home')
+    
+    context = {
+        'new':new
+    }
+    return render(request, 'main/confirm_delete.html', context)
